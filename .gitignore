@@ -1,3 +1,22 @@
+# GOS3 Maintainer / Engineering Agent
+# arquivo: .gitignore
+# responsabilidade: excluir segredos, evidências privadas e binários locais do Git
+# agente: agent/llm
+# papel: Repository Maintainer
+# fase: repository-hardening
+# data: 2026-12-10
+# hora: 16:00
+# antes: regras de exclusão sem contrato GOS3
+# depois: exclusões documentadas e verificáveis
+# base: main
+# assinatura: GOS3 Maintainer / Engineering Agent · GOS3
+# commit: pending
+# @gos3-contract: 1
+# @version: 1.0.0
+# @resource: .gitignore
+# @checksum: sha256:pending-ci
+# @capability: repository-data-protection
+
 # Secrets and local configuration
 .env
 .env.*
