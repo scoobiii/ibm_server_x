@@ -1,0 +1,60 @@
+# GOS3 Maintainer / Engineering Agent
+# arquivo: .github/workflows/ci.yml
+# responsabilidade: testes e governança GOS3 em pull requests
+# agente: agent/llm
+# papel: Quality Gate
+# fase: pull-request-governance
+# data: 2026-12-10
+# hora: 16:00
+# antes: ausência de CI no repositório
+# depois: testes unitários e validação de cabeçalhos em PR
+# base: main
+# assinatura: GOS3 Maintainer / Engineering Agent · GOS3
+# commit: pending
+# @gos3-contract: 1
+# @version: 1.0.0
+# @resource: .github/workflows/ci.yml
+# @checksum: sha256:pending-ci
+# @capability: pull-request-ci
+
+name: GOS3 Compliance and Tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: GOS3 Compliance / unit-tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: GOS3 headers on changed files
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --name-only --diff-filter=ACMRT "origin/${{ github.base_ref }}"...HEAD > /tmp/changed-files.txt
+          if [ ! -s /tmp/changed-files.txt ]; then
+            echo "No changed files to validate."
+            exit 0
+          fi
+          mapfile -t files < /tmp/changed-files.txt
+          python scripts/verify_gos3_headers.py "${files[@]}"
+      - name: GOS3 headers on repository files
+        if: github.event_name == 'push'
+        run: python scripts/verify_gos3_headers.py
