@@ -71,6 +71,10 @@ O catálogo oficial do equipamento é [Lenovo Support — System x3550 M2 Type 7
 
 Consulte [docs/OFFICIAL_DOCUMENTATION.md](docs/OFFICIAL_DOCUMENTATION.md).
 
+## Teste de memória e configuração
+
+O registro fotográfico de 13/12/2026 documenta 48 GiB detectados e `Quick Memory Test Passed`. O teste completo e a validação individual por DIMM permanecem pendentes. Consulte [docs/MEMORY_AND_CONFIG_TEST_2026-12-13.md](docs/MEMORY_AND_CONFIG_TEST_2026-12-13.md) para resultados, sequência IBM de população e próximos passos.
+
 ## CAD no ParametrIX
 
 A modelagem, vistas explodidas, detalhamento das peças e validação geométrica serão produzidos no ParametrIX. Este repositório não declara que imagens ou geometrias CAD já foram geradas. Consulte [docs/PARAMETRIX_CAD_BRIEF.md](docs/PARAMETRIX_CAD_BRIEF.md).
